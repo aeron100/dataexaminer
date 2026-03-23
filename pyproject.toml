@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dataexaminer"
+version = "0.1.0"
+description = "Dataset summary and anomaly analysis library"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Aeron Zentner", email = "aeronzentner@gmail.com" }]
+keywords = ["data", "analysis", "anomaly", "pandas", "summary"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dependencies = ["pandas>=2.0"]
+
+[project.urls]
+Homepage = "https://github.com/yourname/dataexaminer"
+Issues = "https://github.com/yourname/dataexaminer/issues"
+
+[project.optional-dependencies]
+excel = ["openpyxl>=3.1"]
+dev = ["pytest>=8.0", "numpy>=1.26"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["dataexaminer*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
